@@ -1,7 +1,7 @@
 ﻿using ContactSystem.Application.Entities;
 using Microsoft.EntityFrameworkCore;
 
-namespace ContactSystem.Infrastructure;
+namespace ContactSystem.Infrastructure.Data;
 
 public interface IGraniteDataContext
 {

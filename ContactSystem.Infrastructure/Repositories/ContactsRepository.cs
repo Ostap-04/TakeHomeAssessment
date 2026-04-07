@@ -1,6 +1,6 @@
-using ContactAdministrationSystem.Infrastructure;
 using ContactSystem.Application.Entities;
 using ContactSystem.Application.Repositories.Interfaces;
+using ContactSystem.Infrastructure.Data;
 using ContactSystem.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 
