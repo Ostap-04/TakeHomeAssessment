@@ -13,12 +13,12 @@ namespace Granite.Controllers.Contacts
     [ApiVersion("1.0")]
     public class ContactsController : ControllerBase
     {
-        private readonly IContactsService _ContactsService;
+        private readonly IContactsService _contactsService;
         private readonly IOfficesService _officeService;
 
-        public ContactsController(IContactsService ContactsService, OfficeService officeService)
+        public ContactsController(IContactsService ContactsService, IOfficesService officeService)
         {
-            _ContactsService = ContactsService;
+            _contactsService = ContactsService;
             _officeService = officeService;
         }
 
@@ -32,7 +32,7 @@ namespace Granite.Controllers.Contacts
         /// <response code="200">Contacts retrieved successfully.</response>
         /// <response code="400">If the search term is empty or invalid.</response>
         /// <response code="500">If an internal server error occurs.</response>
-        [HttpGet("getContacts")]
+        [HttpGet]
         [ProducesResponseType(typeof(ApiResponse<IEnumerable<ContactEntity>>), 200)]
         [ProducesResponseType(typeof(ApiResponse<object>), 400)]
         [ProducesResponseType(typeof(ApiResponse<object>), 500)]
@@ -42,10 +42,10 @@ namespace Granite.Controllers.Contacts
         {
             if (string.IsNullOrWhiteSpace(name))
             {
-                return BadRequest(new ApiResponse<object>(false, "Search term cannot be empty.", null));
+                return BadRequest(new ApiResponse<object>(false, "Search term cannot be empty.", null!));
             }
 
-            //To Do
+            // TODO
             return Ok();
         }
     }
