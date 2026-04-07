@@ -11,13 +11,13 @@ builder.Services.AddInfrastructure(builder.Configuration);
 
 var app = builder.Build();
 
+app.UseApi();
+app.UseGlobalExceptionHandling();
+
 using (var serviceScope = app.Services.CreateScope())
 {
     var seeder = serviceScope.ServiceProvider.GetRequiredService<IDataSeeder>();
     await seeder.SeedAsync();
 }
-
-app.UseApi();
-app.UseGlobalExceptionHandling();
 
 app.Run();

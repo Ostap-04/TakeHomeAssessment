@@ -11,16 +11,22 @@ public static class DependencyInjection
         this IServiceCollection services,
         IConfiguration configuration)
     {
+        var allowedOrigins = configuration
+            .GetSection("Cors:AllowedOrigins")
+            .Get<string[]>() ?? [];
+
         services.AddCors(options =>
         {
-            options.AddDefaultPolicy(
-                policy =>
+            options.AddDefaultPolicy(policy =>
+            {
+                if (allowedOrigins.Length > 0)
                 {
                     policy
-                        .WithOrigins(configuration.GetSection("AllowedHosts").Get<string>()!)
+                        .WithOrigins(allowedOrigins)
                         .AllowAnyHeader()
                         .AllowAnyMethod();
-                });
+                }
+            });
         });
 
         services.AddResponseCompression(options =>
@@ -37,7 +43,7 @@ public static class DependencyInjection
             options.SwaggerDoc("v1", new OpenApiInfo
             {
                 Version = "v1",
-                Title = "Granite Home Api"
+                Title = "Granite Contact Search API"
             });
 
             options.TagActionsBy(api =>
@@ -84,7 +90,7 @@ public static class DependencyInjection
         app.UseResponseCompression();
 
         app.MapControllers();
-        //app.MapHealthChecks("/health");
+        // app.MapHealthChecks("/health");
 
         return app;
     }
