@@ -1,22 +1,116 @@
 html {
-  font-size: 14px;
+    font-size: 14px;
+    height: 100%;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+    html {
+        font-size: 16px;
+    }
 }
 
 body {
-  margin-bottom: 60px;
+    height: 100%;
+    margin: 0;
+    background-color: #f8f9fb;
+    color: #212529;
+    overflow-y: scroll;
+}
+
+.app-shell {
+    min-height: 100%;
+}
+
+.app-layout {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.app-main {
+    flex: 1 0 auto;
+    min-width: 0;
+}
+
+.app-footer {
+    flex-shrink: 0;
+    background-color: #fff;
+}
+
+.navbar-brand {
+    font-weight: 600;
+}
+
+.card {
+    border-radius: 0.75rem;
+    overflow: hidden;
+}
+
+.card-body,
+.card-header,
+.card-footer {
+    background-clip: border-box;
+}
+
+.card-footer {
+    background-color: #fff;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.card .table {
+    margin-bottom: 0;
+}
+
+    .card .table thead th {
+        border-top: none;
+    }
+
+.table td,
+.table th {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    vertical-align: middle;
+}
+
+.pagination {
+    margin-bottom: 0;
+}
+
+    .pagination .page-link {
+        min-width: 2.5rem;
+        text-align: center;
+    }
+
+.search-card,
+.results-card {
+    margin-bottom: 1.5rem;
+}
+
+    .results-card .card-body {
+        padding: 1.5rem;
+    }
+
+.empty-state {
+    min-height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.empty-state-inner {
+    max-width: 36rem;
+    margin: 0 auto;
+}
+
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem #fff, 0 0 0 0.25rem rgba(37, 140, 251, 0.35);
 }
