@@ -65,19 +65,19 @@ public class GraniteDataSeeder : IDataSeeder
     };
 
         // Add cross-office relations (important for demo)
-        contacts[0].ContactOffices.Add(new ContactOfficeRelation
+        contacts[0].ContactOffices!.Add(new ContactOfficeRelation
         {
             ContactId = contacts[0].Id,
             OfficeId = lvivOfficeId
         });
 
-        contacts[5].ContactOffices.Add(new ContactOfficeRelation
+        contacts[5].ContactOffices!.Add(new ContactOfficeRelation
         {
             ContactId = contacts[5].Id,
             OfficeId = berlinOfficeId
         });
 
-        contacts[10].ContactOffices.Add(new ContactOfficeRelation
+        contacts[10].ContactOffices!.Add(new ContactOfficeRelation
         {
             ContactId = contacts[10].Id,
             OfficeId = newYorkOfficeId

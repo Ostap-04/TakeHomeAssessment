@@ -1,4 +1,5 @@
 ﻿using Asp.Versioning;
+using ContactSystem.API.Middleware;
 using Microsoft.AspNetCore.Mvc.Controllers;
 using Microsoft.OpenApi.Models;
 
@@ -86,5 +87,10 @@ public static class DependencyInjection
         //app.MapHealthChecks("/health");
 
         return app;
+    }
+
+    public static IApplicationBuilder UseGlobalExceptionHandling(this IApplicationBuilder app)
+    {
+        return app.UseMiddleware<ExceptionHandlingMiddleware>();
     }
 }

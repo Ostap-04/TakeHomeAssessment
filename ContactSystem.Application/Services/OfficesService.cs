@@ -1,15 +1,26 @@
-﻿using ContactSystem.Application.Services.Interfaces;
+﻿using AutoMapper;
+using ContactSystem.Application.Dtos;
+using ContactSystem.Application.Repositories.Interfaces;
+using ContactSystem.Application.Services.Interfaces;
 
 namespace ContactSystem.Application.Services
 {
     public class OfficesService : IOfficesService
     {
-        public Guid CurrentOfficeId { get; set; }
+        private readonly IOfficesRepository _officesRepository;
+        private readonly IMapper _mapper;
 
-        public OfficesService()
+        public OfficesService(IOfficesRepository officesRepository, IMapper mapper)
         {
-            CurrentOfficeId = new Guid("ff0c022e-1aff-4ad8-2231-08db0378ac98");
+            _officesRepository = officesRepository;
+            _mapper = mapper;
+        }
+
+        public async Task<IReadOnlyCollection<OfficeDto>> GetOfficesAsync(CancellationToken cancellationToken = default)
+        {
+            var offices = await _officesRepository.GetAllOrderedByNameAsync(cancellationToken);
+
+            return _mapper.Map<OfficeDto[]>(offices);
         }
     }
-
 }

@@ -1,6 +1,7 @@
 ﻿using ContactSystem.Application.Repositories.Interfaces;
 using ContactSystem.Infrastructure.Data;
 using ContactSystem.Infrastructure.Data.Seeding;
+using ContactSystem.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -13,11 +14,11 @@ public static class DependencyInjection
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        services.AddDbContext<GraniteDataContext>(options =>
+        services.AddDbContext<IGraniteDataContext, GraniteDataContext>(options =>
             options.UseInMemoryDatabase("InMemoryDatabase"));
 
         services.AddScoped<IContactsRepository, ContactsRepository>();
-        // services.AddScoped<IOfficesRepository, OfficesRepository>();
+        services.AddScoped<IOfficesRepository, OfficesRepository>();
 
         services.AddScoped<IDataSeeder, GraniteDataSeeder>();
 

@@ -18,5 +18,6 @@ using (var serviceScope = app.Services.CreateScope())
 }
 
 app.UseApi();
+app.UseGlobalExceptionHandling();
 
 app.Run();

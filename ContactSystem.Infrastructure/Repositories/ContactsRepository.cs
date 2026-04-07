@@ -6,27 +6,41 @@ using Microsoft.EntityFrameworkCore;
 
 public class ContactsRepository : EntityRepository<ContactEntity, Guid>, IContactsRepository
 {
-    private readonly GraniteDataContext _context;
-
-    public ContactsRepository(GraniteDataContext context) : base(context)
+    public ContactsRepository(IGraniteDataContext context) : base(context)
     {
-        _context = context;
     }
 
-    public async Task<(IEnumerable<ContactEntity>, int)> SearchContactsAsync(Guid officeId, string searchTerm, int page, int pageSize)
+    public async Task<(IReadOnlyCollection<ContactEntity> contacts, int totalCount)> SearchContactsAsync(
+        Guid officeId,
+        string? searchTerm,
+        int page,
+        int pageSize, 
+        CancellationToken cancellationToken = default)
     {
         var query = _dbSet
-            .Where(p => (p.FirstName.Contains(searchTerm) || p.LastName.Contains(searchTerm) || p.Email.Contains(searchTerm)) &&
-                        p.ContactOffices.Any(ph => ph.OfficeId == officeId))
-            .OrderBy(p => p.LastName)
-            .ThenBy(p => p.FirstName);
+            .AsNoTracking()
+            .Where(contact => contact.ContactOffices!.Any(contactOffice => contactOffice.OfficeId == officeId));
 
-        var totalRecords = await query.CountAsync();
-        var Contacts = await query
+        var normalizedSearchTerm = searchTerm?.Trim().ToLowerInvariant();
+
+        if (!string.IsNullOrWhiteSpace(normalizedSearchTerm))
+        {
+            query = query.Where(contact =>
+                contact.FirstName.ToLower().Contains(normalizedSearchTerm) ||
+                contact.LastName.ToLower().Contains(normalizedSearchTerm) ||
+                (contact.FirstName + " " + contact.LastName).ToLower().Contains(normalizedSearchTerm) ||
+                contact.Email.ToLower().Contains(normalizedSearchTerm));
+        }
+
+        var totalCount = await query.CountAsync(cancellationToken);
+
+        var contacts = await query
+            .OrderBy(contact => contact.LastName)
+            .ThenBy(contact => contact.FirstName)
             .Skip((page - 1) * pageSize)
             .Take(pageSize)
-            .ToListAsync();
+            .ToListAsync(cancellationToken);
 
-        return (Contacts, totalRecords);
+        return (contacts, totalCount);
     }
 }
