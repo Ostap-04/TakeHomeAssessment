@@ -482,3 +482,10 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# local app secrets / env variants
+appsettings.Development.json
+appsettings.Local.json
+
+# Azure artifacts
+**/Properties/ServiceDependencies/

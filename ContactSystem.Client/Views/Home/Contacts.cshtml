@@ -1,0 +1,155 @@
+@model ContactSystem.Client.ViewModels.ContactsIndexVm
+
+@{
+    ViewData["Title"] = "Contacts";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="mb-4">
+            <h1 class="display-6 mb-2">Granite Contact Search</h1>
+            <p class="text-muted mb-0">
+                Find key contacts by office location.
+            </p>
+        </div>
+
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-body">
+                <form method="get" asp-action="Contacts" asp-controller="Home" class="row g-3 align-items-end">
+                    <div class="col-md-5">
+                        <label asp-for="Search.OfficeId" class="form-label">Office</label>
+                        <select asp-for="Search.OfficeId" class="form-select">
+                            <option value="">Select an office</option>
+                            @foreach (var office in Model.Offices)
+                            {
+                                <option value="@office.Id">@office.Name</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-5">
+                        <label asp-for="Search.SearchTerm" class="form-label">Search contacts</label>
+                        <input asp-for="Search.SearchTerm" class="form-control" placeholder="Name or email" />
+                    </div>
+
+                    <div class="col-md-2">
+                        <input asp-for="Search.Page" type="hidden" value="1" />
+                        <input asp-for="Search.PageSize" type="hidden" />
+                        <button type="submit" class="btn btn-primary w-100">Search</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+        {
+            <div class="alert alert-danger" role="alert">
+                @Model.ErrorMessage
+            </div>
+        }
+        else if (!Model.Search.OfficeId.HasValue)
+        {
+            <div class="card border-0 bg-light-subtle">
+                <div class="card-body py-5 text-center">
+                    <h2 class="h5">Choose an office to begin</h2>
+                    <p class="text-muted mb-0">
+                        Select an office location and optionally enter a name or email to search.
+                    </p>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h2 class="h5 mb-1">Contacts</h2>
+                    <p class="text-muted mb-0">
+                        Showing page @Model.Results.Page of @(Model.TotalPages == 0 ? 1 : Model.TotalPages)
+                        with @Model.Results.TotalCount total result@(Model.Results.TotalCount == 1 ? "" : "s").
+                    </p>
+                </div>
+            </div>
+
+            @if (Model.HasResults)
+            {
+                <div class="card shadow-sm border-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var contact in Model.Results.Items)
+                                {
+                                    <tr>
+                                        <td>
+                                            <div class="fw-semibold">@contact.FullName</div>
+                                            <div class="small text-muted">@contact.FirstName @contact.LastName</div>
+                                        </td>
+                                        <td>
+                                            <a href="mailto:@contact.Email">@contact.Email</a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                @if (Model.TotalPages > 1)
+                {
+                    <nav class="mt-4" aria-label="Contact result pages">
+                        <ul class="pagination justify-content-center flex-wrap">
+                            <li class="page-item @(Model.Results.Page <= 1 ? "disabled" : null)">
+                                <a class="page-link"
+                                   asp-action="Contacts"
+                                   asp-controller="Home"
+                                   asp-route-officeId="@Model.Search.OfficeId"
+                                   asp-route-searchTerm="@Model.Search.SearchTerm"
+                                   asp-route-page="@(Model.Results.Page - 1)"
+                                   asp-route-pageSize="@Model.Results.PageSize">Previous</a>
+                            </li>
+
+                            @foreach (var pageLink in Model.PaginationLinks)
+                            {
+                                <li class="page-item @(pageLink.IsCurrentPage ? "active" : null)">
+                                    <a class="page-link"
+                                       asp-action="Contacts"
+                                       asp-controller="Home"
+                                       asp-route-officeId="@Model.Search.OfficeId"
+                                       asp-route-searchTerm="@Model.Search.SearchTerm"
+                                       asp-route-page="@pageLink.PageNumber"
+                                       asp-route-pageSize="@Model.Results.PageSize">@pageLink.PageNumber</a>
+                                </li>
+                            }
+
+                            <li class="page-item @(Model.Results.Page >= Model.TotalPages ? "disabled" : null)">
+                                <a class="page-link"
+                                   asp-action="Contacts"
+                                   asp-controller="Home"
+                                   asp-route-officeId="@Model.Search.OfficeId"
+                                   asp-route-searchTerm="@Model.Search.SearchTerm"
+                                   asp-route-page="@(Model.Results.Page + 1)"
+                                   asp-route-pageSize="@Model.Results.PageSize">Next</a>
+                            </li>
+                        </ul>
+                    </nav>
+                }
+            }
+            else if (Model.ShowEmptyState)
+            {
+                <div class="card border-0 bg-light-subtle">
+                    <div class="card-body py-5 text-center">
+                        <h2 class="h5">No contacts found</h2>
+                        <p class="text-muted mb-0">
+                            Try a different office or update the search term.
+                        </p>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>
