@@ -486,3 +486,6 @@ $RECYCLE.BIN/
 # local app secrets / env variants
 appsettings.Development.json
 appsettings.Local.json
+
+# Azure artifacts
+**/Properties/ServiceDependencies/
